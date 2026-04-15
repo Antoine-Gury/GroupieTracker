@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Styles spécifiques à la page artiste */
 
 /* En-tête détaillé de l'artiste */
@@ -158,10 +159,111 @@
   color: var(--foreground);
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--border);
+=======
+/* Artist page specific layout */
+.headerArtist,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.headerArtist {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(10, 14, 26, 0.84);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+.detail-headerArtist {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.8rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.detail-headerArtist .brand {
+  margin: 0.35rem 0 0.4rem;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+}
+
+.detail-headerArtist p {
+  margin: 0.28rem 0;
+  color: var(--foreground-secondary);
+}
+
+.detail-headerArtist .meta {
+  min-width: 260px;
+  text-align: right;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  padding: 0.8rem 0.9rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding-top: 1.4rem;
+  padding-bottom: 2.2rem;
+}
+
+.detail section {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(210px, 320px) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.hero > div:first-child {
+  position: sticky;
+  top: 6rem;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-body h2 {
+  margin: 0.3rem 0 0.8rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+>>>>>>> 7bcc1dc ( correction page artiste visu)
 }
 
 .hero-body ul,
 .relations ul {
+<<<<<<< HEAD
   list-style: none;
   padding: 0;
   margin: 0 0 1.5rem;
@@ -292,10 +394,63 @@
 
 .relations li:last-child {
   border-bottom: none;
+=======
+  padding-left: 1.25rem;
+}
+
+.hero-body li,
+.relations li {
+  color: var(--foreground-secondary);
+  margin-bottom: 0.42rem;
+}
+
+.hero-body .dates {
+  columns: 2;
+  column-gap: 1.8rem;
+}
+
+.ticket-purchase {
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ticket-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-light);
+  border-radius: 0.9rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.relations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.relations article {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  padding: 0.9rem;
+}
+
+.relations article header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.relations article header span {
+  color: var(--muted);
+  font-size: 0.92rem;
+>>>>>>> 7bcc1dc ( correction page artiste visu)
 }
 
 .empty {
   color: var(--muted);
+<<<<<<< HEAD
   font-style: italic;
   text-align: center;
   padding: 2.5rem 1rem;
@@ -356,4 +511,46 @@
   background-color: var(--gold) !important;
   color: var(--bg) !important;
   font-weight: 700 !important;
+=======
+}
+
+#map-container {
+  margin: 1rem 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero > div:first-child {
+    position: static;
+    max-width: 340px;
+  }
+
+  .hero-body .dates {
+    columns: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .detail-headerArtist {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .detail-headerArtist .meta {
+    min-width: unset;
+    width: 100%;
+    text-align: left;
+  }
+
+  .detail section {
+    padding: 1rem;
+  }
+>>>>>>> 7bcc1dc ( correction page artiste visu)
 }
