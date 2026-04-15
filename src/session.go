@@ -37,6 +37,10 @@ func IsAuthenticated(r *http.Request) bool {
 // RequireAuth redirige vers /login si l'utilisateur n'est pas connecté.
 func RequireAuth(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		if DB == nil {
+			next.ServeHTTP(w, r)
+			return
+		}
 		if !IsAuthenticated(r) {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return

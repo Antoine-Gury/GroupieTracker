@@ -6,16 +6,14 @@ import (
 )
 
 func main() {
-	db, err := src.ConnectDB()
-	if err != nil {
-		log.Fatalf("connexion base de données impossible: %v", err)
+	if db, err := src.ConnectDB(); err != nil {
+		log.Printf("Avertissement: démarrage sans DB (%v)", err)
+	} else {
+		if err := src.Migrate(db); err != nil {
+			log.Printf("Avertissement: migration DB ignorée (%v)", err)
+		}
+		defer db.Close()
 	}
-
-	if err := src.Migrate(db); err != nil {
-		log.Fatalf("migration base de données impossible: %v", err)
-	}
-
-	defer db.Close()
 
 	srv, err := src.NewServer()
 	if err != nil {

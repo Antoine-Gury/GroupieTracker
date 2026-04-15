@@ -10,6 +10,13 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+func requireDB(db *sql.DB) error {
+	if db == nil {
+		return errors.New("base de donnees indisponible")
+	}
+	return nil
+}
+
 // User représente un utilisateur authentifié.
 type User struct {
 	ID           int
@@ -41,6 +48,10 @@ func checkPassword(hash string, password string) error {
 
 // CreateUser insère un nouvel utilisateur (email unique).
 func CreateUser(db *sql.DB, email, password string) error {
+	if err := requireDB(db); err != nil {
+		return err
+	}
+
 	email = strings.TrimSpace(strings.ToLower(email))
 	if email == "" {
 		return errors.New("email requis")
@@ -72,6 +83,10 @@ func CreateUser(db *sql.DB, email, password string) error {
 
 // GetUserByEmail retourne un utilisateur par email.
 func GetUserByEmail(db *sql.DB, email string) (User, error) {
+	if err := requireDB(db); err != nil {
+		return User{}, err
+	}
+
 	email = strings.TrimSpace(strings.ToLower(email))
 	var u User
 	var role sql.NullString
@@ -92,6 +107,10 @@ func GetUserByEmail(db *sql.DB, email string) (User, error) {
 
 // GetUserByID retourne un utilisateur par ID.
 func GetUserByID(db *sql.DB, id int) (User, error) {
+	if err := requireDB(db); err != nil {
+		return User{}, err
+	}
+
 	var u User
 	var role sql.NullString
 	const query = `SELECT id, username, email, password_hash, pseudo, bio, photo_profil, role, created_at, updated_at FROM users WHERE id = ? LIMIT 1`
@@ -111,6 +130,10 @@ func GetUserByID(db *sql.DB, id int) (User, error) {
 
 // UpdateUserProfile met à jour le pseudo, bio et photo de profil d'un utilisateur.
 func UpdateUserProfile(db *sql.DB, userID int, pseudo, bio, photoProfil string) error {
+	if err := requireDB(db); err != nil {
+		return err
+	}
+
 	const query = `UPDATE users SET pseudo = ?, bio = ?, photo_profil = ?, updated_at = NOW() WHERE id = ?`
 	_, err := db.Exec(query, pseudo, bio, photoProfil, userID)
 	if err != nil {
@@ -121,6 +144,10 @@ func UpdateUserProfile(db *sql.DB, userID int, pseudo, bio, photoProfil string) 
 
 // GetAllUsers retourne tous les utilisateurs (pour la gestion admin).
 func GetAllUsers(db *sql.DB) ([]User, error) {
+	if err := requireDB(db); err != nil {
+		return nil, err
+	}
+
 	rows, err := db.Query(`SELECT id, username, email, password_hash, pseudo, bio, photo_profil, role, created_at, updated_at FROM users ORDER BY created_at DESC`)
 	if err != nil {
 		return nil, fmt.Errorf("liste utilisateurs: %w", err)
@@ -146,6 +173,10 @@ func GetAllUsers(db *sql.DB) ([]User, error) {
 
 // UpdateUserRole met à jour le rôle d'un utilisateur (admin seulement).
 func UpdateUserRole(db *sql.DB, userID int, role string) error {
+	if err := requireDB(db); err != nil {
+		return err
+	}
+
 	if role != "user" && role != "admin" {
 		return fmt.Errorf("rôle invalide: %s", role)
 	}
@@ -159,6 +190,10 @@ func UpdateUserRole(db *sql.DB, userID int, role string) error {
 
 // DeleteUser supprime un utilisateur (admin seulement).
 func DeleteUser(db *sql.DB, userID int) error {
+	if err := requireDB(db); err != nil {
+		return err
+	}
+
 	const query = `DELETE FROM users WHERE id = ?`
 	_, err := db.Exec(query, userID)
 	if err != nil {

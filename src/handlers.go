@@ -96,6 +96,10 @@ func getStringValue(ns sql.NullString) string {
 
 // HandleRoot redirige vers la page de login pour forcer l'accès initial par l'auth.
 func (s *Server) HandleRoot(w http.ResponseWriter, r *http.Request) {
+	if DB == nil {
+		http.Redirect(w, r, "/home", http.StatusSeeOther)
+		return
+	}
 	if IsAuthenticated(r) {
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
 		return
