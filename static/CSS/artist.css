@@ -1,0 +1,146 @@
+.headerArtist,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.headerArtist {
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 14, 26, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.detail-headerArtist {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.detail-headerArtist .brand {
+  margin-bottom: 0.5rem;
+}
+
+.detail-headerArtist p {
+  color: var(--foreground-secondary);
+  margin-top: 0.35rem;
+}
+
+.detail-headerArtist .meta {
+  text-align: right;
+  min-width: 260px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back:hover {
+  color: var(--gold-light);
+  text-decoration: underline;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.detail section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-body h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.hero-body h2 + ul,
+.hero-body .dates {
+  margin-bottom: 1.5rem;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+  color: var(--foreground-secondary);
+}
+
+.relations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.relations article {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  padding: 0.9rem;
+}
+
+.relations article header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+}
+
+.relations article span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .detail-headerArtist {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .detail-headerArtist .meta {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img {
+    max-width: 340px;
+  }
+}
